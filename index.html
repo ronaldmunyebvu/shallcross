@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Shallcross Academy - Excellence in Education</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #FDF9F3;
+            color: #2C2A29;
+            line-height: 1.6;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 5%, 40px);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #1E2A2E;
+            color: #E8DFD3;
+            padding: 8px 0;
+            font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+            position: relative;
+            z-index: 20;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(8px, 2vw, 20px);
+        }
+
+        .top-bar .contact-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .top-bar .contact-info i {
+            color: #D4A373;
+            font-size: clamp(0.7rem, 1vw, 0.85rem);
+        }
+
+        .top-bar .social-links {
+            display: flex;
+            gap: clamp(10px, 1.5vw, 18px);
+        }
+
+        .top-bar .social-links a {
+            color: #E8DFD3;
+            transition: 0.2s;
+            font-size: clamp(0.8rem, 1.2vw, 1rem);
+        }
+
+        .top-bar .social-links a:hover {
+            color: #D4A373;
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        .main-nav {
+            background: rgba(255, 252, 248, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(12px, 2vw, 18px) 0;
+            flex-wrap: wrap;
+            gap: clamp(10px, 2vw, 15px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 12px);
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: clamp(40px, 5vw, 50px);
+            height: clamp(40px, 5vw, 50px);
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid #B87333;
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
+        .logo-text h1 {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+            color: #3D5A3A;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-weight: 400;
+            color: #B87333;
+        }
+
+        .logo-text p {
+            font-size: clamp(0.45rem, 0.8vw, 0.6rem);
+            letter-spacing: 1.5px;
+            color: #8B7A6B;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: clamp(12px, 2vw, 28px);
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3D3A37;
+            font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+            transition: 0.2s;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #B87333;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #B87333;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .btn-enroll {
+            background: #B87333;
+            color: white !important;
+            padding: 6px clamp(16px, 2vw, 24px);
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(184, 115, 51, 0.2);
+            white-space: nowrap;
+        }
+
+        .btn-enroll:hover {
+            background: #9A5A2A;
+            transform: translateY(-2px);
+        }
+
+        .btn-enroll::after {
+            display: none !important;
+        }
+
+        /* Slideshow Background */
+        .slideshow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: -1;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: clamp(40px, 8vh, 60px) clamp(16px, 5%, 40px);
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 16px;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .hero-tag {
+            background: rgba(184, 115, 51, 0.85);
+            display: inline-block;
+            padding: 4px clamp(14px, 2vw, 22px);
+            border-radius: 40px;
+            font-size: clamp(0.65rem, 1vw, 0.75rem);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: clamp(16px, 3vh, 24px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            margin-bottom: clamp(12px, 2vh, 20px);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+            margin-bottom: clamp(20px, 3vh, 32px);
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: clamp(10px, 1.5vw, 14px) clamp(24px, 4vw, 40px);
+            background: #B87333;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            box-shadow: 0 4px 15px rgba(184, 115, 51, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #9A5A2A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(184, 115, 51, 0.5);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: clamp(40px, 8vh, 80px) 0 clamp(30px, 5vh, 60px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cards Section - INCREASED IMAGE HEIGHT */
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: clamp(20px, 3vw, 30px);
+            margin-bottom: clamp(40px, 6vh, 60px);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: clamp(20px, 3vw, 35px) clamp(16px, 2vw, 25px);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(184, 115, 51, 0.1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border-color: rgba(184, 115, 51, 0.3);
+            background: #ffffff;
+        }
+
+        .card-icon {
+            font-size: clamp(2.5rem, 4vw, 3rem);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card h3 {
+            color: #3D5A3A;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #5A564F;
+            line-height: 1.6;
+            font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+        }
+
+        /* INCREASED CARD IMAGE HEIGHT */
+        .card-img {
+            width: 100%;
+            height: clamp(200px, 30vh, 280px);
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin-top: 15px;
+            background-color: #E8DFD3;
+        }
+
+        /* Info Section */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: clamp(20px, 3vw, 30px);
+            margin-bottom: clamp(40px, 6vh, 60px);
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: clamp(25px, 3vw, 35px) clamp(20px, 2.5vw, 30px);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(184, 115, 51, 0.08);
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: rgba(184, 115, 51, 0.2);
+        }
+
+        .info-box h3 {
+            color: #3D5A3A;
+            font-size: clamp(1.2rem, 2vw, 1.4rem);
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .info-box p {
+            color: #5A564F;
+            line-height: 1.8;
+            font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box ul li {
+            color: #5A564F;
+            padding: 6px 0 6px 28px;
+            position: relative;
+            border-bottom: 1px solid rgba(184, 115, 51, 0.08);
+            font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+        }
+
+        .info-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .info-box ul li:before {
+            content: "✦";
+            color: #B87333;
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: clamp(25px, 3vw, 40px) clamp(20px, 3vw, 35px);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(184, 115, 51, 0.08);
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .contact-box:hover {
+            border-color: rgba(184, 115, 51, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-box h3 {
+            color: #3D5A3A;
+            font-size: clamp(1.2rem, 2vw, 1.4rem);
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .contact-box p {
+            color: #5A564F;
+            line-height: 2;
+            font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-box i {
+            color: #B87333;
+            width: 24px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1E2A2E;
+            color: #E0D6CB;
+            padding: clamp(30px, 5vh, 55px) 0 clamp(15px, 2vh, 25px);
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: clamp(20px, 3vw, 40px);
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #D4A373;
+            font-size: clamp(1rem, 1.3vw, 1.1rem);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: clamp(0.8rem, 1vw, 0.9rem);
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+            line-height: 1.8;
+            font-size: clamp(0.8rem, 1vw, 0.9rem);
+        }
+
+        .footer-section a:hover {
+            color: #D4A373;
+        }
+
+        .footer-section .social-icons i {
+            font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+            margin-right: 15px;
+            transition: 0.3s;
+            color: #ccc;
+        }
+
+        .footer-section .social-icons i:hover {
+            color: #D4A373;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: #888;
+            font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: clamp(16px, 3vh, 30px);
+            right: clamp(16px, 3vw, 30px);
+            z-index: 9999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: heartPump 1.2s infinite ease-in-out;
+        }
+
+        @keyframes heartPump {
+            0% { transform: scale(1); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+            25% { transform: scale(1.12); filter: drop-shadow(0 6px 14px rgba(220, 20, 60, 0.5)); }
+            35% { transform: scale(1.08); }
+            45% { transform: scale(1.15); filter: drop-shadow(0 8px 18px rgba(220, 20, 60, 0.7)); }
+            55% { transform: scale(1.05); }
+            65% { transform: scale(1.12); }
+            100% { transform: scale(1); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+        }
+
+        .whatsapp-float img {
+            width: clamp(50px, 6vw, 65px);
+            height: clamp(50px, 6vw, 65px);
+            display: block;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: 0.2s;
+            background: white;
+            padding: 0;
+            object-fit: cover;
+        }
+
+        .whatsapp-float::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.3);
+            animation: ripple 1.5s infinite;
+            z-index: -1;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 0.6; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        .whatsapp-float:hover {
+            animation: none;
+            transform: scale(1.05);
+        }
+        .whatsapp-float:hover::before {
+            animation: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1E2A2E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B87333;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .logo {
+                justify-content: center;
+            }
+            .top-bar .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .top-bar .contact-info {
+                justify-content: center;
+            }
+            .nav-menu {
+                justify-content: center;
+                gap: 12px;
+            }
+            .hero {
+                min-height: 80vh;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .cards-section {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .card-img {
+                height: clamp(180px, 25vh, 220px);
+            }
+            .info-section {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                text-align: center;
+            }
+            .contact-box p {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero {
+                min-height: 70vh;
+            }
+            .hero-tag {
+                font-size: 0.6rem;
+            }
+            .top-bar .contact-info span {
+                white-space: normal;
+                font-size: 0.7rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            .whatsapp-float img {
+                width: 50px;
+                height: 50px;
+            }
+            .whatsapp-float {
+                bottom: 15px;
+                right: 15px;
+            }
+            .logo img {
+                width: 40px;
+                height: 40px;
+            }
+            .logo-text h1 {
+                font-size: 1rem;
+            }
+            .logo-text p {
+                font-size: 0.4rem;
+            }
+            .card-img {
+                height: clamp(150px, 20vh, 180px);
+            }
+            .nav-menu a {
+                font-size: 0.75rem;
+            }
+            .btn-enroll {
+                font-size: 0.75rem;
+                padding: 4px 14px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .hero p {
+                font-size: 0.85rem;
+            }
+            .cta-button {
+                font-size: 0.8rem;
+                padding: 10px 20px;
+            }
+            .nav-menu {
+                gap: 8px;
+            }
+            .nav-menu a {
+                font-size: 0.7rem;
+            }
+            .card-img {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+
+
+<!-- Navigation -->
+<nav class="main-nav">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="logo.jpg" alt="Shallcross Academy Logo" onerror="this.style.display='none'">
+                <div class="logo-text">
+                    <h1>Shallcross <span>Academy</span></h1>
+                    <p>Excellence in Education & Character</p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn-enroll">Enroll Now →</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Slideshow Background - cross1 to cross8 -->
+<div class="slideshow-container">
+    <div class="slide" style="background-image: url('cross1.jpg');"></div>
+    <div class="slide" style="background-image: url('cross2.jpg');"></div>
+    <div class="slide" style="background-image: url('cross3.jpg');"></div>
+    <div class="slide" style="background-image: url('cross4.jpg');"></div>
+    <div class="slide" style="background-image: url('cross5.jpg');"></div>
+    <div class="slide" style="background-image: url('cross6.jpg');"></div>
+    <div class="slide" style="background-image: url('cross7.jpg');"></div>
+    <div class="slide" style="background-image: url('cross8.jpg');"></div>
+</div>
+<div class="overlay"></div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-tag">WELCOME TO SHALLCROSS</div>
+        <h1>Excellence in Education & Character</h1>
+        <p>Nurturing Minds, Building Character, Shaping Futures Through Quality Education</p>
+        <a href="#about" class="cta-button">Discover More</a>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="container">
+
+        <!-- Cards Section - using cross9, cross10, cross11, cross12 -->
+        <div class="cards-section">
+            <div class="card">
+                <span class="card-icon">📚</span>
+                <h3>Academic Excellence</h3>
+                <p>Providing quality education with modern teaching methodologies and dedicated faculty.</p>
+                <div class="card-img" style="background-image: url('cross9.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="card">
+                <span class="card-icon">🌟</span>
+                <h3>Character Development</h3>
+                <p>Building strong character through values-based education and moral development.</p>
+                <div class="card-img" style="background-image: url('cross10.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="card">
+                <span class="card-icon">🏆</span>
+                <h3>Extra Curricular</h3>
+                <p>Sports, arts, and clubs that develop well-rounded, confident students.</p>
+                <div class="card-img" style="background-image: url('cross11.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="card">
+                <span class="card-icon">💻</span>
+                <h3>Modern Facilities</h3>
+                <p>State-of-the-art classrooms, labs, and technology integration for 21st-century learning.</p>
+                <div class="card-img" style="background-image: url('cross12.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+        </div>
+
+        <!-- Info Section - cross13, cross14, cross15 -->
+        <div class="info-section">
+            <div class="info-box" id="about">
+                <h3>About Our Academy</h3>
+                <p>Shallcross Academy is a premier educational institution dedicated to providing holistic education that nurtures academic excellence and strong character. We strive to develop students who are intellectually competent, morally upright, and socially responsible.</p>
+                <br>
+                <p>Founded with the vision of nurturing future leaders, our academy combines academic rigor with character development, ensuring every student reaches their full potential.</p>
+            </div>
+
+            <div class="info-box" id="academics">
+                <h3>Academics & Programs</h3>
+                <ul>
+                    <li>Early Childhood Education</li>
+                    <li>Primary School Program</li>
+                    <li>High School Curriculum</li>
+                    <li>STEM Education Initiative</li>
+                    <li>Arts & Humanities</li>
+                    <li>Character Development Programs</li>
+                </ul>
+            </div>
+
+            <div class="info-box" id="admissions">
+                <h3>Admissions</h3>
+                <p><strong>Open Enrollment for 2025!</strong></p>
+                <p>Join our nurturing community of learners. Limited seats available for all grades.</p>
+                <br>
+                <p><strong>Requirements:</strong></p>
+                <ul>
+                    <li>Previous school records</li>
+                    <li>Birth certificate</li>
+                    <li>Entrance assessment</li>
+                    <li>Interview with parents</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-box" id="contact">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Academy Drive, Harare, Zimbabwe</p>
+            <p><i class="fas fa-phone-alt"></i> Phone: +263 77 123 4567</p>
+            <p><i class="fas fa-envelope"></i> Email: info@shallcrossacademy.co.zw</p>
+            <p><i class="fas fa-clock"></i> Office Hours: Monday - Friday, 7:30 AM - 4:00 PM</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/263771234567" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+    <img src="whatsapp.png" alt="Chat with us on WhatsApp" onerror="this.onerror=null; this.src='https://placehold.co/65x65/25D366/FFFFFF?text=WA'">
+</a>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Shallcross Academy</h4>
+                <p>Excellence in Education & Character</p>
+                <p>Est. 2010</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#about">About Us</a></p>
+                <p><a href="#academics">Academics</a></p>
+                <p><a href="#admissions">Admissions</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <p style="margin-top: 10px;">@ShallcrossAcademy</p>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe for updates</p>
+                <p style="margin-top: 10px; color: #D4A373;"><i class="fas fa-envelope"></i> Enter your email</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Shallcross Academy. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Slideshow
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    let slideshowInterval;
+
+    function showSlide(index) {
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        if (slides[index]) {
+            slides[index].classList.add('active');
+        }
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        showSlide(currentSlide);
+    }
+
+    function startSlideshow() {
+        if (slideshowInterval) clearInterval(slideshowInterval);
+        slideshowInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopSlideshow() {
+        clearInterval(slideshowInterval);
+    }
+
+    startSlideshow();
+
+    // Pause on hover
+    const mainContent = document.querySelector('.main-content');
+    if (mainContent) {
+        mainContent.addEventListener('mouseenter', stopSlideshow);
+        mainContent.addEventListener('mouseleave', startSlideshow);
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Intersection Observer
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.card, .info-box, .contact-box').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // WhatsApp image fallback
+    const waImg = document.querySelector('.whatsapp-float img');
+    if (waImg) {
+        waImg.addEventListener('error', function() {
+            if (!this.src.includes('placehold.co')) {
+                this.src = 'https://placehold.co/65x65/25D366/FFFFFF?text=WA';
+            }
+        });
+    }
+
+    // Image fallbacks for all dynamic background images
+    const allBgDivs = document.querySelectorAll('[style*="background-image"]');
+    allBgDivs.forEach(div => {
+        const style = div.style.backgroundImage;
+        if (style && !style.includes('placehold')) {
+            const imgUrl = style.match(/url\(["']?(.*?)["']?\)/);
+            if (imgUrl && imgUrl[1]) {
+                const testImg = new Image();
+                testImg.onerror = () => {
+                    div.style.backgroundImage = "url('https://placehold.co/800x600/D4C5B0/7A5B3A?text=Shallcross+Academy')";
+                };
+                testImg.src = imgUrl[1];
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
